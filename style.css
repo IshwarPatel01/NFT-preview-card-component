@@ -1,0 +1,233 @@
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      /* Primary */
+      --clr-soft-blue: hsl(215, 51%, 70%);
+      --clr-cyan: hsl(178, 100%, 50%);
+
+      /* Neutral */
+      --clr-main-bg: hsl(217, 54%, 11%);    /* Very dark blue (main BG) */
+      --clr-card-bg: hsl(216, 50%, 16%);    /* Very dark blue (card BG) */
+      --clr-line: hsl(215, 32%, 27%);       /* Very dark blue (line) */
+      --clr-white: hsl(0, 0%, 100%);
+
+      /* Typography */
+      --ff-primary: 'Outfit', sans-serif;
+      --fw-light: 300;
+      --fw-regular: 400;
+      --fw-semi-bold: 600;
+      --fs-body: 1.125rem;                  /* 18px */
+      --fs-heading: 1.375rem;               /* 22px */
+
+      /* Spacing Scale (8px base) */
+      --space-100: 0.5rem;   /* 8px */
+      --space-150: 0.75rem;  /* 12px */
+      --space-200: 1rem;     /* 16px */
+      --space-300: 1.5rem;   /* 24px */
+      --space-400: 2rem;     /* 32px */
+
+      /* Card Specific */
+      --card-max-width: 21.875rem;          /* 350px */
+      --card-padding: var(--space-300);
+      --card-border-radius: 0.9375rem;      /* 15px */
+      --image-border-radius: 0.5rem;        /* 8px */
+      --line-thickness: 1px;
+
+      /* Transitions */
+      --transition-duration: 0.3s;
+      --transition-easing: ease;
+    }
+
+    /* ===== GLOBAL STYLES ===== */
+    body {
+      font-family: var(--ff-primary);
+      font-size: var(--fs-body);
+      font-weight: var(--fw-regular);
+      line-height: 1.5;
+      color: var(--clr-soft-blue);
+      background-color: var(--clr-main-bg);
+
+      /* Perfect centering */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: var(--space-300);
+    }
+
+    /* ===== CARD COMPONENT ===== */
+    .card {
+      max-width: var(--card-max-width);
+      width: 100%;                         /* Full width on mobile */
+      background-color: var(--clr-card-bg);
+      border-radius: var(--card-border-radius);
+      padding: var(--card-padding);
+      box-shadow: 0 1.5625rem 3.125rem rgba(0, 0, 0, 0.3);
+    }
+
+    /* ===== IMAGE CONTAINER (with hover overlay) ===== */
+    .card__image-wrapper {
+      position: relative;
+      border-radius: var(--image-border-radius);
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: var(--space-300);
+    }
+
+    .card__image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--image-border-radius);
+    }
+
+    /* Overlay (hidden by default, shown on hover/focus) */
+    .card__image-overlay {
+      position: absolute;
+      inset: 0;                            /* top:0; right:0; bottom:0; left:0; */
+      background-color: hsla(178, 100%, 50%, 0.5); /* Cyan with 50% opacity */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;                          /* Hidden */
+      transition: opacity var(--transition-duration) var(--transition-easing);
+      border-radius: var(--image-border-radius);
+    }
+
+    .card__image-overlay img {
+      width: 3rem;                         /* 48px */
+      height: 3rem;
+    }
+
+    .card__image-wrapper:hover .card__image-overlay,
+    .card__image-wrapper:focus-within .card__image-overlay {
+      opacity: 1;                          /* Visible on hover/focus */
+    }
+
+    /* ===== TITLE ===== */
+    .card__title {
+      font-size: var(--fs-heading);
+      font-weight: var(--fw-semi-bold);
+      color: var(--clr-white);
+      margin-bottom: var(--space-200);
+      line-height: 1.2;
+    }
+
+    .card__title a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition-duration) var(--transition-easing);
+    }
+
+    .card__title a:hover,
+    .card__title a:focus-visible {
+      color: var(--clr-cyan);
+    }
+
+    .card__title a:focus-visible {
+      outline: 2px solid var(--clr-cyan);
+      outline-offset: 2px;
+    }
+
+    /* ===== DESCRIPTION ===== */
+    .card__description {
+      font-weight: var(--fw-light);
+      margin-bottom: var(--space-300);
+      line-height: 1.6;
+    }
+
+    /* ===== PRICE & TIME ROW ===== */
+    .card__info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-300);
+    }
+
+    .card__price,
+    .card__time {
+      display: flex;
+      align-items: center;
+      gap: var(--space-100);
+    }
+
+    .card__price {
+      color: var(--clr-cyan);
+      font-weight: var(--fw-semi-bold);
+    }
+
+    .card__price img,
+    .card__time img {
+      width: 0.6875rem;                    /* 11px */
+      height: auto;
+    }
+
+    .card__time {
+      font-weight: var(--fw-regular);
+    }
+
+    /* ===== DIVIDER LINE ===== */
+    .card__divider {
+      border: none;
+      border-top: var(--line-thickness) solid var(--clr-line);
+      margin-bottom: var(--space-200);
+    }
+
+    /* ===== CREATOR INFO ===== */
+    .card__creator {
+      display: flex;
+      align-items: center;
+      gap: var(--space-200);
+    }
+
+    .card__avatar {
+      width: 2.0625rem;                    /* 33px */
+      height: 2.0625rem;
+      border: 1px solid var(--clr-white);
+      border-radius: 50%;
+    }
+
+    .card__creator-text {
+      font-weight: var(--fw-regular);
+    }
+
+    .card__creator-text a {
+      color: var(--clr-white);
+      text-decoration: none;
+      transition: color var(--transition-duration) var(--transition-easing);
+    }
+
+    .card__creator-text a:hover,
+    .card__creator-text a:focus-visible {
+      color: var(--clr-cyan);
+    }
+
+    .card__creator-text a:focus-visible {
+      outline: 2px solid var(--clr-cyan);
+      outline-offset: 2px;
+    }
+
+    /* ===== RESPONSIVE: Desktop (min-width: 600px) ===== */
+    @media (min-width: 600px) {
+      body {
+        padding: var(--space-400);
+      }
+
+      .card {
+        padding: var(--space-400);
+      }
+
+      .card__title {
+        font-size: 1.5rem;                 /* 24px */
+      }
+    }
